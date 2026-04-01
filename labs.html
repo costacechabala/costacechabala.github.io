@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Costace Chabala | Interactive Profile Portfolio</title>
+  <style>
+    /* ---------- RESET & GLOBAL STYLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 6.1 Change the background color of the whole page */
+    body {
+      background: linear-gradient(135deg, #e8f0fa 0%, #d4e2f0 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.5;
+      color: #1a2a3a;
+      padding: 12px;
+      min-height: 100vh;
+    }
+
+    /* Main container */
+    .page-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: clamp(20px, 5vw, 32px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    /* HEADER styling */
+    header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f2c44 100%);
+      color: white;
+      text-align: center;
+      padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1rem);
+      border-bottom: 5px solid #ffb74d;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 6vw, 2.6rem);
+      letter-spacing: -0.5px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    /* Navigation - touch friendly */
+    nav {
+      background-color: #ffffff;
+      padding: 0.8rem clamp(0.8rem, 3vw, 1rem);
+      border-bottom: 1px solid #dce5ef;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: clamp(0.8rem, 3vw, 2rem);
+      flex-wrap: wrap;
+      min-width: min-content;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: clamp(0.9rem, 4vw, 1.2rem);
+      color: #1e3a5f;
+      padding: 0.5rem 0.2rem;
+      transition: all 0.2s ease;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    nav a:active {
+      color: #ff8c42;
+    }
+
+    /* main content */
+    main {
+      padding: clamp(1rem, 4vw, 2rem) clamp(1rem, 4vw, 2rem) clamp(0.8rem, 3vw, 1rem);
+    }
+
+    /* section styling */
+    section {
+      background: white;
+      border-radius: clamp(18px, 4vw, 24px);
+      padding: clamp(1rem, 4vw, 1.8rem) clamp(1rem, 4vw, 2rem);
+      margin-bottom: clamp(1.2rem, 4vw, 2rem);
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e9edf2;
+    }
+
+    section h2 {
+      font-size: clamp(1.4rem, 5vw, 1.9rem);
+      margin-bottom: 0.8rem;
+      color: #0f2c3f;
+      border-left: 6px solid #ffb74d;
+      padding-left: 0.8rem;
+    }
+
+    /* ========== PROFILE CARD - TOUCH FRIENDLY ========== */
+    .profile-card {
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .profile-card:active {
+      transform: scale(0.99);
+    }
+
+    .profile-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(1rem, 4vw, 2rem);
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+
+    /* Profile picture - FIXED for mobile */
+    .profile-picture {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .profile-picture .image-placeholder {
+      width: clamp(130px, 35vw, 180px);
+      height: clamp(130px, 35vw, 180px);
+      background: linear-gradient(135deg, #ff8c42, #ff6b2c);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.15);
+      border: 4px solid white;
+      outline: 3px solid #ffb74d;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .profile-picture .image-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Fallback for missing images */
+    .profile-picture .image-placeholder .fallback-icon {
+      font-size: 4rem;
+      filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+    }
+
+    .pic-caption {
+      margin-top: 0.7rem;
+      font-size: clamp(0.7rem, 3vw, 0.8rem);
+      color: #4a627a;
+      background: #f4f9fe;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+    }
+
+    .click-hint {
+      margin-top: 0.5rem;
+      font-size: clamp(0.65rem, 2.5vw, 0.75rem);
+      color: #ff8c42;
+      font-weight: 500;
+      background: #fff3e0;
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    /* profile bio */
+    .profile-bio {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .profile-bio h3 {
+      font-size: clamp(1.3rem, 5vw, 1.9rem);
+      color: #1e3a5f;
+      margin-bottom: 0.4rem;
+      font-weight: 700;
+    }
+
+    .profile-bio .tagline {
+      font-size: clamp(0.85rem, 3.5vw, 1rem);
+      color: #ff8c42;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      border-left: 3px solid #ffb74d;
+      padding-left: 0.75rem;
+    }
+
+    .profile-bio p {
+      margin-bottom: 0.75rem;
+      font-size: clamp(0.85rem, 3.5vw, 1rem);
+      line-height: 1.5;
+    }
+
+    /* EXPANDABLE DETAILS - MUST WORK ON MOBILE */
+    .expandable-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 0;
+      background: #fafcff;
+      border-radius: 20px;
+    }
+
+    .expandable-details.open {
+      max-height: 3000px;
+      margin-top: 1.5rem;
+      transition: max-height 0.6s ease-in-out;
+    }
+
+    .details-inner {
+      padding: clamp(1rem, 4vw, 1.5rem) clamp(0.8rem, 3vw, 1.2rem);
+      background: linear-gradient(to bottom, #fef9f0, #ffffff);
+      border-radius: 20px;
+      border-top: 2px dashed #ffb74d;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .detail-card {
+      background: white;
+      padding: 1rem;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #ffe6c7;
+    }
+
+    .detail-card h4 {
+      font-size: clamp(1.1rem, 4vw, 1.3rem);
+      color: #1e3a5f;
+      margin-bottom: 0.6rem;
+      border-bottom: 2px solid #ffb74d;
+      display: inline-block;
+      padding-bottom: 0.3rem;
+    }
+
+    .detail-card ul {
+      padding-left: 1rem;
+    }
+
+    .detail-card li {
+      margin-bottom: 0.5rem;
+      font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+      line-height: 1.4;
+    }
+
+    /* Tags styling */
+    .achievement-tag, .hobby-tag, .localbiz-tag, .activity-tag {
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      margin: 0.25rem 0.3rem 0 0;
+      font-size: clamp(0.7rem, 3vw, 0.85rem);
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .achievement-tag {
+      background: linear-gradient(135deg, #f5b042, #ff8c42);
+      color: white;
+    }
+
+    .app-badge {
+      background: linear-gradient(135deg, #1e3a5f, #0f2c44);
+    }
+
+    .hobby-tag {
+      background: #eef3fc;
+      color: #1a2a3a;
+    }
+
+    .sports-badge {
+      background: linear-gradient(135deg, #ff8c42, #ff6b2c);
+      color: white;
+    }
+
+    .localbiz-tag {
+      background: linear-gradient(135deg, #11998e, #38ef7d);
+      color: white;
+    }
+
+    .feature-tag {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+
+    .impact-tag {
+      background: linear-gradient(135deg, #fa709a, #fee140);
+    }
+
+    .tech-tag {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+
+    .activity-tag {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+    }
+
+    .leadership-tag {
+      background: linear-gradient(135deg, #11998e, #38ef7d);
+    }
+
+    .sports-tag {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+    }
+
+    .community-tag {
+      background: linear-gradient(135deg, #fa709a, #fee140);
+    }
+
+    .achievement-list {
+      display: flex;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    /* Activity grid */
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .activity-card {
+      background: white;
+      border-radius: 18px;
+      padding: 0.9rem;
+      border: 1px solid #f0f0f0;
+    }
+
+    .activity-icon {
+      font-size: clamp(1.3rem, 5vw, 1.8rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .activity-title {
+      font-weight: 700;
+      color: #1e3a5f;
+      margin-bottom: 0.3rem;
+      font-size: clamp(0.9rem, 3.5vw, 1rem);
+    }
+
+    .activity-desc {
+      font-size: clamp(0.75rem, 3vw, 0.85rem);
+      color: #5a6e85;
+      line-height: 1.4;
+    }
+
+    .fun-fact {
+      background: #fff7e8;
+      border-left: 4px solid #ffb74d;
+      padding: clamp(0.8rem, 3vw, 1rem);
+      border-radius: 16px;
+      margin-top: 1rem;
+      font-size: clamp(0.8rem, 3.5vw, 0.9rem);
+    }
+
+    /* PHOTO GALLERY - Fixed for mobile */
+    .photo-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: 1rem;
+      margin: 1.2rem 0;
+    }
+
+    .photo-card {
+      background: #fef9f0;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: clamp(150px, 30vw, 200px);
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #d4e2f0, #b8cde0);
+    }
+
+    /* Fallback for missing images */
+    .photo-card img[src=""] {
+      display: none;
+    }
+
+    .photo-caption {
+      padding: 0.6rem;
+      text-align: center;
+      font-size: clamp(0.75rem, 3vw, 0.85rem);
+      font-weight: 500;
+      color: #1e3a5f;
+      background: white;
+    }
+
+    /* University sections */
+    .university-section {
+      background: linear-gradient(135deg, #f8f9fc, #ffffff);
+      border-radius: 20px;
+      padding: clamp(1rem, 4vw, 1.5rem);
+      margin: 1.2rem 0;
+      border: 1px solid #ffe6c7;
+    }
+
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .uni-item {
+      background: white;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .uni-item h4 {
+      color: #ff8c42;
+      font-size: clamp(0.95rem, 4vw, 1.1rem);
+      margin-bottom: 0.4rem;
+    }
+
+    .uni-item .uni-name {
+      font-size: clamp(0.9rem, 4vw, 1.05rem);
+      font-weight: 700;
+      color: #1e3a5f;
+    }
+
+    .uni-date {
+      font-size: clamp(0.7rem, 3vw, 0.8rem);
+      color: #7f8c8d;
+      margin: 0.2rem 0;
+    }
+
+    .badge-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .mini-badge {
+      background: #eef3fc;
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+    }
+
+    .about-text {
+      font-size: clamp(0.9rem, 4vw, 1.08rem);
+      margin-top: 0.5rem;
+      color: #2c3e44;
+      line-height: 1.5;
+    }
+
+    .skills-list {
+      margin: 1rem 0 0 1.2rem;
+    }
+
+    .skills-list li {
+      margin-bottom: 0.5rem;
+      font-size: clamp(0.85rem, 3.8vw, 1rem);
+    }
+
+    .contact-email {
+      margin-top: 0.8rem;
+      font-size: clamp(0.95rem, 4vw, 1.2rem);
+      background: #eef3fc;
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 60px;
+      word-break: break-all;
+    }
+
+    .contact-email a {
+      color: #1e5a7a;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: clamp(0.85rem, 3.8vw, 1.1rem);
+    }
+
+    footer {
+      background: linear-gradient(135deg, #e2eaf1, #d4e0e8);
+      text-align: center;
+      padding: clamp(1rem, 4vw, 1.4rem);
+      font-size: clamp(0.75rem, 3.5vw, 0.9rem);
+      color: #2c4b6b;
+      border-top: 1px solid #cbdbe2;
+    }
+
+    /* Mobile specific fixes */
+    @media (max-width: 600px) {
+      body {
+        padding: 8px;
+      }
+      
+      .profile-wrapper {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .profile-bio {
+        text-align: center;
+      }
+      
+      .profile-bio .tagline {
+        text-align: center;
+        border-left: none;
+        padding-left: 0;
+      }
+      
+      nav ul {
+        gap: 0.6rem;
+      }
+      
+      nav a {
+        font-size: 0.85rem;
+        white-space: nowrap;
+      }
+      
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .photo-gallery {
+        grid-template-columns: 1fr;
+      }
+      
+      .activity-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .uni-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-email {
+        display: block;
+        text-align: center;
+      }
+      
+      .achievement-tag, .hobby-tag, .localbiz-tag, .activity-tag {
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+      }
+    }
+
+    /* Touch-friendly tap highlights */
+    button, a, .profile-card, .photo-card, .activity-card {
+      touch-action: manipulation;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-container">
+  <header>
+    <h1>✨ Costace's Interactive Space ✨</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#profile">👤 Profile</a></li>
+      <li><a href="#about">📖 About Me</a></li>
+      <li><a href="#skills">⚡ My Skills</a></li>
+      <li><a href="#contact">📬 Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- INTERACTIVE PROFILE SECTION -->
+    <section id="profile" class="profile-card">
+      <h2>🌟 My Profile <span style="font-size: 0.8rem;">(tap to expand!)</span></h2>
+      <div class="profile-wrapper">
+        <div class="profile-picture">
+          <div class="image-placeholder">
+            <!-- Using actual image with fallback - fixed path -->
+            <img src="images/2.jpeg" alt="Costace Chabala" onerror="this.onerror=null; this.parentElement.innerHTML='<span class=\'fallback-icon\'>👨‍💻</span>';">
+          </div>
+          <div class="pic-caption">
+            📸 Costace Chabala | ⚽ Coach & 🏐 Player
+          </div>
+          <div class="click-hint">
+            👆 Tap anywhere to see achievements & hobbies 👆
+          </div>
+        </div>
+        
+        <div class="profile-bio">
+          <h3>Costace Chabala</h3>
+          <div class="tagline">✨ Creative Technologist · Sports Coach · App Developer ✨</div>
+          <p><strong>📍 Copperbelt, Zambia</strong> | 🌍 Global thinker | 🚀 Building digital bridges | 🏐⚽ Sports enthusiast | 📱 Creator of LocalBiz</p>
+          <p>I'm a passionate front-end developer, app creator, community builder, and dedicated sports coach. I believe in the power of tech for good and the discipline that sports bring to life.</p>
+        </div>
+      </div>
+
+      <!-- EXPANDABLE SECTION - Will work on mobile -->
+      <div class="expandable-details" id="expandableDetails">
+        <div class="details-inner">
+          <div class="details-grid">
+            <div class="detail-card">
+              <h4>🏆 Achievements</h4>
+              <div class="achievement-list">
+                <span class="achievement-tag app-badge">📱 LocalBiz Creator</span>
+                <span class="achievement-tag">⭐ Front-End Certification</span>
+                <span class="achievement-tag">🏅 Hackathon Winner</span>
+                <span class="achievement-tag">📱 15+ Websites</span>
+                <span class="achievement-tag">🌱 Mentored 50+ Devs</span>
+                <span class="achievement-tag">🎓 GDG Speaker</span>
+                <span class="achievement-tag">🏐 Volleyball Coach Cert</span>
+                <span class="achievement-tag">⚽ Coach of the Year</span>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <h4>🎨 Hobbies & Passions</h4>
+              <div>
+                <span class="hobby-tag sports-badge">🏐 Playing Volleyball</span>
+                <span class="hobby-tag sports-badge">⚽ Coaching Soccer</span>
+                <span class="hobby-tag sports-badge">🏐 Volleyball Coaching</span>
+                <span class="hobby-tag">📸 Street photography</span>
+                <span class="hobby-tag">🎸 Learning guitar</span>
+                <span class="hobby-tag">♟️ Chess & strategy</span>
+                <span class="hobby-tag">✍️ Creative writing</span>
+                <span class="hobby-tag">🚴‍♂️ Mountain biking</span>
+                <span class="hobby-tag">☕ Coffee tasting</span>
+                <span class="hobby-tag">🧘‍♂️ Mindfulness</span>
+                <span class="hobby-tag">🎧 Lo-fi beats</span>
+                <span class="hobby-tag">📱 App prototyping</span>
+              </div>
+              
+              <div style="margin-top: 1rem; background: #fff9f0; padding: 0.7rem; border-radius: 14px;">
+                <strong>🏐⚽ My Sports Journey:</strong>
+                <p style="margin-top: 0.3rem; font-size: 0.85rem;">▪️ Volleyball: Player (5+ years) & Certified Coach<br>
+                ▪️ Soccer: Youth coach for under-15 team<br>
+                ▪️ Philosophy: "Build character first, skills second"</p>
+              </div>
+            </div>
+
+            <div class="detail-card">
+              <h4>🌍 Volunteering</h4>
+              <ul>
+                <li>🤝 Tech4Girls – Lead instructor</li>
+                <li>🌿 Green Code Initiative</li>
+                <li>📚 Open Source Contributor</li>
+                <li>🏐 Volleyball For All – Free clinics</li>
+                <li>⚽ Community Soccer League – Head coach</li>
+                <li>📱 LocalBiz Mentorship</li>
+              </ul>
+            </div>
+
+            <div class="detail-card">
+              <h4>✈️ Bucket List</h4>
+              <ul>
+                <li>🗻 Visit Japan</li>
+                <li>🚀 Launch creative agency</li>
+                <li>📖 Write "Code with Soul"</li>
+                <li>🎙️ Host tech podcast</li>
+                <li>🏐 Coach international volleyball camp</li>
+                <li>⚽ Earn UEFA Coaching License</li>
+                <li>📱 Scale LocalBiz to 10+ countries</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- LOCALBIZ SIGNATURE SECTION -->
+          <div style="margin-top: 1rem; background: linear-gradient(135deg, #f0fdf4, #ffffff); padding: clamp(1rem, 3vw, 1.2rem); border-radius: 20px; border: 1px solid #c6f6d5;">
+            <h4 style="color: #1e3a5f; margin-bottom: 0.8rem;">📱 LocalBiz — My Signature Project</h4>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+              <span class="localbiz-tag">🚀 Author & Lead Dev</span>
+              <span class="localbiz-tag feature-tag">📍 200+ Vendors</span>
+              <span class="localbiz-tag feature-tag">🔍 Smart Search</span>
+              <span class="localbiz-tag feature-tag">📱 Mobile-Friendly</span>
+              <span class="localbiz-tag impact-tag">💼 Helping Small Business</span>
+              <span class="localbiz-tag impact-tag">📊 500+ Daily Users</span>
+              <span class="localbiz-tag tech-tag">🌐 Full-Stack Platform</span>
+            </div>
+            
+            <div style="background: white; padding: clamp(0.8rem, 3vw, 1rem); border-radius: 16px;">
+              <p style="margin-bottom: 0.5rem;"><strong>✨ What is LocalBiz?</strong> Platform connecting local businesses with customers in Zambia. Built from scratch as a university project, now serving real communities.</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem;">
+                <span class="achievement-tag">🏆 ICT Awards Nominee</span>
+                <span class="achievement-tag">📰 Featured in Tech News</span>
+                <span class="achievement-tag">🎯 98% Satisfaction</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fun-fact">
+            <strong>✨ Fun Facts:</strong> I coded a portfolio on a 12-hour flight ✈️ that won "most creative design"! I can solve a Rubik's cube in under 2 minutes while explaining CSS Grid. Coached two youth soccer teams to championship finals and known for my jump serve! 🏐⚽<br><br>
+            <strong>📱 LocalBiz Story:</strong> Started as a university project, now helps 200+ local vendors reach customers online. Featured at Zambia Digital Summit 2024!
+          </div>
+          <div style="margin-top: 1rem; text-align: center; font-size: 0.8rem; color: #ff8c42;">
+            🎉 Keep exploring — there's always more to discover! 🏐⚽📱
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about">
+      <h2>📖 About Me — My Journey</h2>
+      
+      <div class="about-text">
+        <p>Hello! I'm <strong>Costace Chabala</strong>, a creative front-end enthusiast, app developer, sports coach, and global citizen currently based in Ndola, Zambia. I believe technology should be accessible and beautifully crafted — just like a well-executed volleyball play. I'm also the <strong>author and developer of LocalBiz</strong>, connecting local businesses with their communities.</p>
+      </div>
+
+      <!-- PHOTO GALLERY with error handling -->
+      <div class="photo-gallery">
+        <div class="photo-card">
+          <img src="images/6.jpeg" alt="Playing Volleyball" onerror="this.style.display='none'; this.parentElement.querySelector('.photo-caption').style.background='#f0f0f0';">
+          <div class="photo-caption">🏐 Spiking at University Tournament — 2026</div>
+        </div>
+        <div class="photo-card">
+          <img src="images/4.jpeg" alt="Coaching Soccer" onerror="this.style.display='none';">
+          <div class="photo-caption">⚽ Coaching youth soccer — Champions League 2026</div>
+        </div>
+        <div class="photo-card">
+          <img src="images/11.jpeg" alt="LocalBiz Launch" onerror="this.style.display='none';">
+          <div class="photo-caption">📱 LocalBiz Launch Event — 2024</div>
+        </div>
+        <div class="photo-card">
+          <img src="images/10.jpeg" alt="Hackathon" onerror="this.style.display='none';">
+          <div class="photo-caption">🏆 Hackathon Winner — Code for Climate 2024</div>
+        </div>
+      </div>
+
+      <!-- UNIVERSITIES SECTION -->
+      <div class="university-section">
+        <h3 style="color: #1e3a5f; margin-bottom: 0.8rem;">🎓 Universities & Academic Journey</h3>
+        <div class="uni-grid">
+          <div class="uni-item">
+            <h4>🏛️ Bachelor's Degree</h4>
+            <div class="uni-name">Northrise University</div>
+            <div class="uni-date">2022 — Present (Expected 2026)</div>
+            <p style="font-size: 0.85rem;">Bachelor of Information Technology (BIT)<br>📍 Ndola, Zambia</p>
+            <div class="badge-container">
+              <span class="mini-badge">🏐 Volleyball Captain</span>
+              <span class="mini-badge">📱 LocalBiz Project</span>
+            </div>
+          </div>
+          
+          <div class="uni-item">
+            <h4>🌍 Exchange Program</h4>
+            <div class="uni-name">Lifesong Zambia</div>
+            <div class="uni-date">Summer 2021</div>
+            <p style="font-size: 0.85rem;">Leadership & Digital Innovation Program</p>
+          </div>
+          
+          <div class="uni-item">
+            <h4>📜 Certifications</h4>
+            <div class="uni-name">FreeCodeCamp & Google Africa</div>
+            <div class="uni-date">2023 — 2024</div>
+            <p style="font-size: 0.85rem;">Responsive Web Design · JavaScript · Volleyball Coaching · Soccer License</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- UNIVERSITY ACTIVITIES -->
+      <div class="university-section">
+        <h3 style="color: #1e3a5f; margin-bottom: 0.8rem;">⚡ University Activities</h3>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+          <span class="activity-tag leadership-tag">🎯 GDSC Lead</span>
+          <span class="activity-tag leadership-tag">💻 ACM Vice Chair</span>
+          <span class="activity-tag sports-tag">🏐 Volleyball Captain</span>
+          <span class="activity-tag sports-tag">⚽ Soccer Head Coach</span>
+          <span class="activity-tag tech-tag">📱 LocalBiz Creator</span>
+          <span class="activity-tag community-tag">🌱 Green Tech Founder</span>
+          <span class="activity-tag">📝 CS Peer Tutor</span>
+          <span class="activity-tag community-tag">🤝 Tech4Girls</span>
+        </div>
+
+        <div class="activity-grid">
+          <div class="activity-card">
+            <div class="activity-icon">📱</div>
+            <div class="activity-title">LocalBiz App</div>
+            <div class="activity-desc">Creator & Lead Developer — 200+ businesses, 500+ daily users</div>
+          </div>
+          <div class="activity-card">
+            <div class="activity-icon">🎯</div>
+            <div class="activity-title">Google DSC</div>
+            <div class="activity-desc">Lead Organizer: 10+ workshops, 200+ students</div>
+          </div>
+          <div class="activity-card">
+            <div class="activity-icon">🏐</div>
+            <div class="activity-title">Volleyball Team</div>
+            <div class="activity-desc">Captain & Player — National tournament semi-finals</div>
+          </div>
+          <div class="activity-card">
+            <div class="activity-icon">⚽</div>
+            <div class="activity-title">Soccer Coaching</div>
+            <div class="activity-desc">Head Coach — Skill development & leadership</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <span class="achievement-tag">🏅 Dean's List (2023)</span>
+          <span class="achievement-tag">🎤 TEDx Speaker (2024)</span>
+          <span class="achievement-tag sports-badge">🏐 Volleyball MVP (2024)</span>
+          <span class="achievement-tag sports-badge">⚽ Best Coach (2025)</span>
+          <span class="achievement-tag app-badge">📱 LocalBiz Innovation Award</span>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p>✨ <strong>Fun fact:</strong> I recreated Van Gogh's "Starry Night" using only HTML and CSS gradients! Coached over 40 young athletes. LocalBiz started as a university project and is now helping real businesses grow!</p>
+        <p style="margin-top: 0.6rem;">🎯 <strong>Current focus:</strong> Expanding LocalBiz, open source contributions, coaching volleyball, and preparing for a career in front-end development.</p>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills">
+      <h2>⚡ My Skills & Superpowers</h2>
+      <ul class="skills-list">
+        <li>🎨 <strong>UI/UX & Design Systems</strong> – Figma, accessibility, user-centered interfaces.</li>
+        <li>💻 <strong>HTML5, CSS3, JavaScript (ES6+)</strong> – Responsive layouts, animations, modern frameworks.</li>
+        <li>📱 <strong>App Development</strong> – Created LocalBiz, full-featured business directory platform.</li>
+        <li>📸 <strong>Digital Storytelling</strong> – Blending visual media and code for emotional impact.</li>
+        <li>🌐 <strong>Community Building</strong> – Public speaking, workshops, open-source contributions.</li>
+        <li>🏐⚽ <strong>Sports Coaching</strong> – Volleyball strategy, soccer technique, youth mentorship.</li>
+      </ul>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+      <h2>📬 Let's Connect</h2>
+      <div class="contact-intro">
+        <p>Got a collaboration idea, question about LocalBiz, or want to talk sports coaching? I'd love to hear from you! Drop me an email and I'll get back within 24-48 hours.</p>
+      </div>
+      <div class="contact-email">
+        📧 <a href="mailto:costacechabala@gmail.com">costacechabala@gmail.com</a>
+      </div>
+      <p style="margin-top: 0.8rem; font-size: clamp(0.75rem, 3vw, 0.85rem); color: #5c6f87;">📍 Available for freelance, mentoring, tech talks, and sports coaching collaborations! 🏐⚽📱</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Costace Chabala — Interactive Profile | Tech & Sports Enthusiast | Creator of LocalBiz 📱 | 🏐⚽ Coach
+  </footer>
+</div>
+
+<script>
+  // Mobile-friendly toggle for profile section - works on tap/click
+  const profileSection = document.getElementById('profile');
+  const expandableDiv = document.getElementById('expandableDetails');
+  let isOpen = false;
+
+  // Works on both click and touch events
+  profileSection.addEventListener('click', function(e) {
+    // Don't close if clicking on links inside
+    if (e.target.tagName === 'A' || e.target.closest('a')) {
+      return;
+    }
+    e.stopPropagation();
+    
+    if (expandableDiv.classList.contains('open')) {
+      expandableDiv.classList.remove('open');
+      isOpen = false;
+    } else {
+      expandableDiv.classList.add('open');
+      isOpen = true;
+    }
+  });
+
+  // Also add touchstart for better mobile response
+  profileSection.addEventListener('touchstart', function(e) {
+    // Prevent double firing
+    if (e.target.tagName === 'A' || e.target.closest('a')) {
+      return;
+    }
+    // Small delay to avoid conflicts
+    setTimeout(() => {}, 10);
+  });
+
+  // Smooth scroll for navigation - works on mobile
+  document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href').substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Handle image loading errors gracefully
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', function() {
+      this.style.display = 'none';
+    });
+  });
+</script>
+</body>
+</html>
